@@ -1,7 +1,7 @@
 # MKLOG - Project Log Management Tool
 
 <p align="center">
-    <img src="./images/mklog-logo.png" alt="logo-mklog">
+    <img src="./images/mklog-logo.png" alt="logo-mklog" >
 </p>
 
 MKLOG is a command-line tool for managing project logs with a built-in web visualization interface. It offers a simple way to track project progress, decisions, and notes with different status categories.
