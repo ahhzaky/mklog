@@ -123,7 +123,7 @@ The web interface provides:
 
 ## Requirements
 
-- For building: Go 1.16 or higher
+- For building: Go 1.20 or higher
 - For running: No special requirements
 
 ## License
