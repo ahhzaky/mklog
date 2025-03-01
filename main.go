@@ -271,6 +271,7 @@ func handleRoot(w http.ResponseWriter, r *http.Request) {
 <head>
     <title>Project Log Manager</title>
     <link rel="stylesheet" href="/style.css">
+	<link rel="icon" href="https://go.dev/images/favicon-gopher.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
