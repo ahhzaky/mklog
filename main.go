@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	// LogFileName is the name of the log file
+	// LogFileName is the name of the log file, costume file name
 	LogFileName = "LOGPROJECT.log"
 	// DateTimeFormat is the format for date and time in logs
 	DateTimeFormat = "2006-01-02 15:04:05.000"
