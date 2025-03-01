@@ -310,7 +310,7 @@ func handleRoot(w http.ResponseWriter, r *http.Request) {
         </div>
         <footer>
             <p>MKLOG - Project Log Management Tool v{{.Version}}</p>
-			<p>Created MK Log by: <a href="github.com/ahhzaky">ahhzaky</a></p>
+			<p>Created MK Log by: <a href="https://github.com/ahhzaky">ahhzaky</a></p>
         </footer>
     </div>
 </body>
