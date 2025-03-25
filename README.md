@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![DocCrawler Logo](./images/mklog-logo.png)
+![MKLOG Logo](./images/mklog-logo.png)
 
 [![Go Version](https://img.shields.io/badge/Go-1.22%2B-blue)](https://golang.org/doc/go1.22)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
