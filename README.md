@@ -1,10 +1,17 @@
 # MKLOG - Project Log Management Tool
 
-<p align="center">
-    <img src="./images/mklog-logo.png" alt="logo-mklog" >
-</p>
+<div align="center">
 
-MKLOG is a command-line tool for managing project logs with a built-in web visualization interface. It offers a simple way to track project progress, decisions, and notes with different status categories.
+![DocCrawler Logo](./images/mklog-logo.png)
+
+[![Go Version](https://img.shields.io/badge/Go-1.22%2B-blue)](https://golang.org/doc/go1.22)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+**MKLOG is a command-line tool for managing project logs with a built-in web visualization interface. It offers a simple way to track project progress, decisions, and notes with different status categories.**
+
+</div>
+
+---
 
 ## Features
 
@@ -123,7 +130,7 @@ The web interface provides:
 
 ## Requirements
 
-- For building: Go 1.20 or higher
+- For building: Go 1.22 or higher
 - For running: No special requirements
 
 ## License

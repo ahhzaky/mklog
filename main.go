@@ -65,6 +65,7 @@ func main() {
 func printHelp() {
 	helpText := `
 MKLOG - Project Log Management Tool
+Version: 1.0.0
 
 USAGE:
   mklog COMMAND [OPTIONS]
@@ -113,6 +114,7 @@ Created by: https://github.com/ahhzaky
 
 // initLog initializes a new log file if it doesn't exist
 func initLog() {
+	// Check if log file already exists
 	if fileExists(LogFileName) {
 		fmt.Printf("Log file %s already exists\n", LogFileName)
 		return
