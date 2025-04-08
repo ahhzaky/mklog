@@ -163,6 +163,16 @@ The web interface provides:
 - For running: No special requirements
 - For using `make` the Makefile commands
 
+## Screenshots
+
+### Command-Line Interface
+
+![CLI Example](./images/Screenshot-terminal.png)
+
+### Web Visualization Interface
+
+![Web Visualization](./images/Screenshot-webgraph.png)
+
 ## License
 
 MIT License 2025, Read more [LICENSE](./README.md)
