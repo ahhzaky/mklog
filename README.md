@@ -165,4 +165,4 @@ The web interface provides:
 
 ## License
 
-MIT License 2025
+MIT License 2025, Read more [LICENSE](./README.md)
