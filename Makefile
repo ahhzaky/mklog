@@ -12,9 +12,6 @@ BINARY_NAME=mklog
 CMD_DIR=
 BUILD_DIR=./build
 
-# Go version
-GO_VERSION=$(shell go version | awk '{print $$3}')
-
 # windows or linux
 ifeq ($(OS),Windows_NT)
 	CMD_CLEAN=del
