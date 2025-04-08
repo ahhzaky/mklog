@@ -33,6 +33,35 @@ go build -o mklog
 
 Make sure to add the executable to your PATH for easy access.
 
+## Environment Setup
+
+### On Windows
+
+1. **Add to PATH**:
+
+   - Move `mklog.exe` to a directory in your PATH or add the build directory to your PATH.
+
+2. **Verify Installation**:
+   ```bash
+   mklog version
+   ```
+
+### On Linux
+
+1. **Add to PATH**:
+
+   - Move `mklog` to a directory in your PATH (e.g., `/usr/local/bin`):
+     ```bash
+     sudo mv mklog /usr/local/bin/
+     ```
+
+2. **Verify Installation**:
+   ```bash
+   mklog version
+   ```
+
+Now you are ready to use MKLOG on your system.
+
 ## Usage
 
 ### Initialize a Log File
