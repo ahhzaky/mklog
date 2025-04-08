@@ -43,7 +43,7 @@ Make sure to add the executable to your PATH for easy access.
 
 2. **Verify Installation**:
    ```bash
-   mklog version
+   mklog help
    ```
 
 ### On Linux
@@ -57,7 +57,7 @@ Make sure to add the executable to your PATH for easy access.
 
 2. **Verify Installation**:
    ```bash
-   mklog version
+   mklog help
    ```
 
 Now you are ready to use MKLOG on your system.
