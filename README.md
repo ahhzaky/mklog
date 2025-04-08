@@ -159,8 +159,9 @@ The web interface provides:
 
 ## Requirements
 
-- For building: Go 1.22 or higher
+- For building: Go 1.24 or higher
 - For running: No special requirements
+- For using `make` the Makefile commands
 
 ## License
 
