@@ -1,0 +1,106 @@
+name: Build and Release Golang Binary
+
+on:
+  push:
+    tags:
+      - "v*" 
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Binaries
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        goos: [windows, linux, darwin]
+        goarch: [amd64, arm64]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.1" 
+
+      - name: Build binary
+        run: |
+          mkdir -p build
+          EXT=""
+          if [[ "${{ matrix.goos }}" == "windows" ]]; then EXT=".exe"; fi
+          CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -o ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}$EXT main.go
+
+      - name: Create checksum
+        run: |
+          cd ./build
+          if [[ "${{ matrix.goos }}" == "windows" ]]; then
+            sha256sum mklog-${{ matrix.goos }}-${{ matrix.goarch }}.exe > mklog-${{ matrix.goos }}-${{ matrix.goarch }}.exe.sha256
+          else
+            sha256sum mklog-${{ matrix.goos }}-${{ matrix.goarch }} > mklog-${{ matrix.goos }}-${{ matrix.goarch }}.sha256
+          fi
+
+      - name: Archive Linux & macOS binaries
+        if: matrix.goos != 'windows'
+        run: |
+          tar -czvf ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz -C build mklog-${{ matrix.goos }}-${{ matrix.goarch }}
+          cd ./build
+          sha256sum mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz > mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
+
+      - name: Upload binary and checksum for Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: mklog-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: |
+            ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.exe
+            ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.exe.sha256
+        if: matrix.goos == 'windows'
+
+      - name: Upload binary and checksum for Linux & macOS
+        uses: actions/upload-artifact@v4
+        with:
+          name: mklog-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: |
+            ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz
+            ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
+        if: matrix.goos != 'windows'
+
+  release:
+    name: Create Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Collect all checksums
+        run: |
+          find artifacts -name "*.sha256" -type f -exec cat {} \; > checksums.txt
+
+      - name: Generate release description
+        run: |
+          echo "### Automated Release for ${{ github.ref_name }}" > release_body.md
+          echo "" >> release_body.md
+          echo "#### 🔥 Supported Platforms:" >> release_body.md
+          echo "- Windows (amd64, arm64)" >> release_body.md
+          echo "- Linux (amd64, arm64)" >> release_body.md
+          echo "- macOS (amd64, arm64)" >> release_body.md
+          echo "" >> release_body.md
+          echo "#### 🔑 Checksums (SHA256):" >> release_body.md
+          cat checksums.txt >> release_body.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/**/*.tar.gz
+            artifacts/**/*.exe
+            checksums.txt
+          body_path: release_body.md
+          tag_name: ${{ github.ref_name }}
