@@ -65,7 +65,8 @@ func main() {
 func printHelp() {
 	helpText := `
 MKLOG - Project Log Management Tool
-Version: 1.0.0
+Version: ` + Version + `
+A simple tool to manage project logs with a web interface for visualization.
 
 USAGE:
   mklog COMMAND [OPTIONS]
