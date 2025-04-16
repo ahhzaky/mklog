@@ -30,40 +30,40 @@ jobs:
           mkdir -p build
           EXT=""
           if [[ "${{ matrix.goos }}" == "windows" ]]; then EXT=".exe"; fi
-          CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -o ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}$EXT main.go
+          CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -o ./build/mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}$EXT main.go
 
       - name: Create checksum
         run: |
           cd ./build
           if [[ "${{ matrix.goos }}" == "windows" ]]; then
-            sha256sum mklog-${{ matrix.goos }}-${{ matrix.goarch }}.exe > mklog-${{ matrix.goos }}-${{ matrix.goarch }}.exe.sha256
+            sha256sum mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.exe > mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.exe.sha256
           else
-            sha256sum mklog-${{ matrix.goos }}-${{ matrix.goarch }} > mklog-${{ matrix.goos }}-${{ matrix.goarch }}.sha256
+            sha256sum mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }} > mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.sha256
           fi
 
       - name: Archive Linux & macOS binaries
         if: matrix.goos != 'windows'
         run: |
-          tar -czvf ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz -C build mklog-${{ matrix.goos }}-${{ matrix.goarch }}
+          tar -czvf ./build/mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz -C build mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}
           cd ./build
-          sha256sum mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz > mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
+          sha256sum mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz > mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
 
       - name: Upload binary and checksum for Windows
         uses: actions/upload-artifact@v4
         with:
-          name: mklog-${{ matrix.goos }}-${{ matrix.goarch }}
+          name: mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}
           path: |
-            ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.exe
-            ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.exe.sha256
+            ./build/mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.exe
+            ./build/mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.exe.sha256
         if: matrix.goos == 'windows'
 
       - name: Upload binary and checksum for Linux & macOS
         uses: actions/upload-artifact@v4
         with:
-          name: mklog-${{ matrix.goos }}-${{ matrix.goarch }}
+          name: mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}
           path: |
-            ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz
-            ./build/mklog-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
+            ./build/mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz
+            ./build/mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
         if: matrix.goos != 'windows'
 
   release:
