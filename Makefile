@@ -64,14 +64,14 @@ run:
 
 help:
 	@echo "Makefile commands:"
-	@echo "  all          - Clean, test, and build the project"
+	@echo "  all           - Clean, test, and build the project"
 	@echo "  build-windows - Build the binary for Windows"
-	@echo "  build-linux  - Build the binary for Linux"
-	@echo "  build-darwin - Build the binary for Darwin (macOS)"
-	@echo "  test         - Run tests"
-	@echo "  clean        - Clean build artifacts"
-	@echo "  deps         - Download dependencies"
-	@echo "  run          - Build and run the binary test"
-	@echo "  help         - Show this help message"
+	@echo "  build-linux   - Build the binary for Linux"
+	@echo "  build-darwin  - Build the binary for Darwin (macOS)"
+	@echo "  test          - Run tests"
+	@echo "  clean         - Clean build artifacts"
+	@echo "  deps          - Download dependencies"
+	@echo "  run           - Build and run the binary test"
+	@echo "  help          - Show this help message"
 
 .PHONY: all build-windows build-linux build-darwin test clean deps run help
