@@ -55,8 +55,8 @@ deps:
 	$(GOGET) -v ./...
 
 run:
-	$(GOBUILD) -o $(BUILD_DIR)/$(BINARY_NAME) $(CMD_DIR)
-	./$(BUILD_DIR)/$(BINARY_NAME)
+	$(GOBUILD) -o $(BUILD_DIR)/$(BINARY_NAME)$(EXT) $(CMD_DIR)
+	./$(BUILD_DIR)/$(BINARY_NAME) help
 
 help:
 	@echo "Makefile commands:"
