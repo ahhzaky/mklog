@@ -55,8 +55,12 @@ deps:
 	$(GOGET) -v ./...
 
 run:
+	@echo "Building and running the binary test..."
+	@echo "Running on $(OS)..."
 	$(GOBUILD) -o $(BUILD_DIR)/$(BINARY_NAME)$(EXT) $(CMD_DIR)
-	./$(BUILD_DIR)/$(BINARY_NAME) help
+	@echo "Binary created at $(BUILD_DIR)/$(BINARY_NAME)$(EXT)"
+	@echo "Running the binary..."
+	$(BUILD_DIR)/$(BINARY_NAME) help
 
 help:
 	@echo "Makefile commands:"
@@ -67,7 +71,7 @@ help:
 	@echo "  test         - Run tests"
 	@echo "  clean        - Clean build artifacts"
 	@echo "  deps         - Download dependencies"
-	@echo "  run          - Build and run the binary"
+	@echo "  run          - Build and run the binary test"
 	@echo "  help         - Show this help message"
 
 .PHONY: all build-windows build-linux build-darwin test clean deps run help
