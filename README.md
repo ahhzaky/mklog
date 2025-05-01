@@ -4,8 +4,8 @@
 
 ![MKLOG Logo](./images/mklog-logo.png)
 
-[![Go Version](https://img.shields.io/badge/Go-1.22%2B-blue)](https://golang.org/doc/go1.22)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Go Version](https://img.shields.io/badge/Go-1.24%2B-blue)](https://golang.org/doc/go1.24)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **MKLOG is a command-line tool for managing project logs with a built-in web visualization interface. It offers a simple way to track project progress, decisions, and notes with different status categories.**
 
