@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 )
@@ -24,6 +25,9 @@ const (
 	WebPort = "8080"
 	// Version of the tool
 	Version = "1.0.0"
+	// Build machine
+	// fmt.Printf("Platform: %s/%s\n", runtime.GOOS, runtime.GOARCH)
+	// fmt.Printf("Go Version: %s\n", GO_VERSION)
 )
 
 // LogEntry represents a single log entry
@@ -53,12 +57,21 @@ func main() {
 	case "-h", "--help":
 		printHelp()
 	case "-v", "--version", "version":
-		fmt.Printf("mklog version %s\n", Version)
+		printVersion()
 	default:
 		fmt.Printf("Unknown command: %s\n", os.Args[1])
 		fmt.Println("Run 'mklog help' for usage information")
 		os.Exit(1)
 	}
+}
+
+// print version displays the version information
+func printVersion() {
+	fmt.Printf("Mklog version %s\n", Version)
+	fmt.Printf("Platform: %s/%s\n", runtime.GOOS, runtime.GOARCH)
+	fmt.Printf("Go Version: %s\n", runtime.Version())
+	fmt.Printf("Build Date: %s\n", time.Now().Format("2006-01-02 15:04:05"))
+	fmt.Printf("Documentation: https://github.com/ahhzaky/mklog\n")
 }
 
 // printHelp displays the help information
