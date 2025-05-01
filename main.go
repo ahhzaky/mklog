@@ -8,7 +8,6 @@ import (
 	"log"
 	"net/http"
 	"os"
-	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
@@ -18,16 +17,13 @@ const (
 	// LogFileName is the name of the log file, costume file name
 	LogFileName = "LOGPROJECT.log"
 	// DateTimeFormat is the format for date and time in logs
-	DateTimeFormat = "2006-01-02 15:04:05.000"
+	DateTimeFormat = "2006-01-02 15:04:05"
 	// DefaultDescription is the default description if none provided
 	DefaultDescription = "Description Default"
 	// WebPort is the port for the web server
 	WebPort = "8080"
 	// Version of the tool
 	Version = "1.0.0"
-	// Build machine
-	// fmt.Printf("Platform: %s/%s\n", runtime.GOOS, runtime.GOARCH)
-	// fmt.Printf("Go Version: %s\n", GO_VERSION)
 )
 
 // LogEntry represents a single log entry
@@ -70,7 +66,7 @@ func printVersion() {
 	fmt.Printf("Mklog version %s\n", Version)
 	fmt.Printf("Platform: %s/%s\n", runtime.GOOS, runtime.GOARCH)
 	fmt.Printf("Go Version: %s\n", runtime.Version())
-	fmt.Printf("Build Date: %s\n", time.Now().Format("2006-01-02 15:04:05"))
+	fmt.Printf("Build Date: %s\n", time.Now().Format(DateTimeFormat))
 	fmt.Printf("Documentation: https://github.com/ahhzaky/mklog\n")
 }
 
@@ -562,13 +558,4 @@ func fileExists(filename string) bool {
 		return false
 	}
 	return !info.IsDir()
-}
-
-// getExecutablePath returns the directory of the executable
-func getExecutablePath() (string, error) {
-	ex, err := os.Executable()
-	if err != nil {
-		return "", err
-	}
-	return filepath.Dir(ex), nil
 }
