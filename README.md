@@ -26,7 +26,7 @@
 Download the appropriate binary for your platform from the releases page, or build from source:
 
 ```bash
-git clone https://github.com/yourusername/mklog.git
+git clone https://github.com/ahhzaky/mklog.git
 cd mklog
 go build -o mklog
 ```
