@@ -67,7 +67,7 @@ func printVersion() {
 	fmt.Printf("Platform: %s/%s\n", runtime.GOOS, runtime.GOARCH)
 	fmt.Printf("Go Version: %s\n", runtime.Version())
 	fmt.Printf("Build Date: %s\n", time.Now().Format(DateTimeFormat))
-	fmt.Printf("Documentation: https://github.com/ahhzaky/mklog\n")
+	fmt.Printf("Documentation: https://github.com/ahhzaky/mklog \n")
 }
 
 // printHelp displays the help information
