@@ -14,3 +14,6 @@ vendor/
 LOGPROJECT.log
 trash/
 build/
+
+# Development ignore
+todo.txt
