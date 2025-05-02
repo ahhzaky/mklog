@@ -9,7 +9,7 @@ GOGET=$(GOCMD) get
 BINARY_NAME=mklog
 
 # Directories
-CMD_DIR=
+CMD_DIR=cmd/mklog/main.go
 BUILD_DIR=./build
 
 # windows or linux
@@ -33,7 +33,7 @@ build-linux:
 	@echo "Building binary for current platform..."
 	@echo "Running on Linux..."
 	@echo "Binary created at $(BUILD_DIR)/$(BINARY_NAME)"
-	$(GOBUILD) -o $(BUILD_DIR)/$(BINARY_NAME) $(CMD_DIR)/main.go
+	$(GOBUILD) -o $(BUILD_DIR)/$(BINARY_NAME) $(CMD_DIR)
 
 build-darwin:
 	@echo "Building binary for current platform..."
