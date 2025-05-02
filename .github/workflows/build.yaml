@@ -30,7 +30,7 @@ jobs:
           mkdir -p build
           EXT=""
           if [[ "${{ matrix.goos }}" == "windows" ]]; then EXT=".exe"; fi
-          CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -o ./build/mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}$EXT main.go
+          CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -o ./build/mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}$EXT cmd/mklog/main.go
 
       - name: Create checksum
         run: |
