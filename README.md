@@ -33,6 +33,16 @@ go build -o mklog
 
 Make sure to add the executable to your PATH for easy access.
 
+## Installation Using `go install`
+
+You can install MKLOG directly using the `go install` command:
+
+```bash
+go install github.com/ahhzaky/mklog/cmd/mklog@latest
+```
+
+This will download and build the latest version of MKLOG, placing the executable in your `$GOPATH/bin` directory. Make sure `$GOPATH/bin` is included in your system's PATH.
+
 ## Environment Setup
 
 ### On Windows
