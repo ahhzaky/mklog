@@ -18,8 +18,18 @@ func StartWebServer() {
 	port := webCmd.String("port", config.WebPort, "Port to run the web server on")
 	helpFlag := webCmd.Bool("help", false, "Show help for webgraph command")
 
-	if err := webCmd.Parse(os.Args[2:]); err != nil {
-		log.Fatalf("Failed to parse flags: %v", err)
+	// Parse only valid flags
+	args := os.Args[2:]
+	if err := webCmd.Parse(args); err != nil {
+		fmt.Println("Invalid usage. Run 'mklog webgraph -help' for more info.")
+		os.Exit(1)
+	}
+
+	// Disallow unknown arguments
+	if len(webCmd.Args()) > 0 {
+		fmt.Printf("Unknown argument(s): %v\n", webCmd.Args())
+		fmt.Println("Run 'mklog webgraph -help' for usage information.")
+		os.Exit(1)
 	}
 
 	// Check if help is requested
