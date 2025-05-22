@@ -56,6 +56,12 @@ This will download and build the latest version of MKLOG, placing the executable
    mklog help
    ```
 
+### Windows PowerShell
+
+```ps
+irm https://raw.githubusercontent.com/ahhzaky/mklog/main/scripts/install.ps1 | iex
+```
+
 ### On Linux
 
 1. **Add to PATH**:
