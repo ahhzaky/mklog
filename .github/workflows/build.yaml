@@ -49,7 +49,7 @@ jobs:
           sha256sum mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz > mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
 
       - name: Upload binary and checksum for Windows
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}
           path: |
@@ -58,7 +58,7 @@ jobs:
         if: matrix.goos == 'windows'
 
       - name: Upload binary and checksum for Linux & macOS
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: mklog${{ github.ref_name }}-${{ matrix.goos }}-${{ matrix.goarch }}
           path: |
